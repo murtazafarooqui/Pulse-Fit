@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent),
+        url("https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg");
+    color: rgb(55, 255, 195);
+    font-family: "Poppins", sans-serif;
+}
+
+.payment-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: rgb(55, 255, 195);
+}
+
+input {
+    padding: 0 10px;
+    border: 1px solid rgb(86, 168, 144);
+    border-radius: 8px;
+    background-color: #000;
+    color: white;
+    outline: none;
+    width: 45%;
+    margin-bottom: 15px;
+    margin-top: 20px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    border: 1px solid rgb(55, 255, 195);
+    background-color: #000;
+    color: rgb(55, 255, 195);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 45%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover {
+    background-color: rgb(55, 255, 195);
+    color: #000;
+    transform: scale(1.1);
+}
+
+.status-box {
+    margin-top: 30px;
+    border: 1px solid rgb(55, 255, 195);
+    border-radius: 10px;
+    width: 45%;
+    display: none;
+    background-color: rgba(55, 255, 195, 0.05);
+}
+
+.paid {
+    color: limegreen;
+}
+
+.pending {
+    color: orange;
+}
+
+.unpaid {
+    color: red;
+}
+
+.standard {
+    color: limegreen;
+}
+
+.basic {
+    color: orange;
+}
+
+.premium {
+    color: red;
+}
+
+.back-btn {
+    margin-top: 40px;
+    color: rgb(55, 255, 195);
+    text-decoration: none;
+    border: 1px solid rgb(55, 255, 195);
+    border-radius: 10px;
+    transition: 0.3s;
+    width: 45%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.back-btn:hover {
+    background-color: rgb(55, 255, 195);
+    color: #000;
+}
+
+i{
+    margin-right: 15px;
+}
