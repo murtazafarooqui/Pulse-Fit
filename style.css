@@ -44,6 +44,7 @@ body {
     z-index: 9999;
     transition: 0.3s ease all;
     border: 1px solid rgb(149, 149, 149);
+    backdrop-filter: blur(20px);
 }
 
 
@@ -474,6 +475,7 @@ body {
     border: 1px solid rgb(55, 255, 195);
     border-radius: 50px;
     position: fixed;
+    cursor: pointer;
     bottom: 30px;
     right: 50px;
     transition: all 0.5s ease;
@@ -539,4 +541,99 @@ body {
 iframe{
     width: 65%;
     border-radius: 40px;
+}
+
+.conta{
+    width: 50%;
+}
+
+.conta input{
+    color:black;
+}
+
+.contact{
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+    background-color: #111;
+    border-radius: 10px;
+    margin-bottom: 70px;
+    padding-bottom: 50px;
+}
+
+.con{
+    display: flex;
+    flex-direction: row;
+}
+
+.conta2{
+    width: 50%;
+    color: white;
+    font-size: 18px;
+}
+
+.contact-box{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+}
+.conta button{
+    background-color: black;
+    border: 2px solid rgb(55, 255, 195);
+    color: rgb(55, 255, 195);
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+}
+.conta button:hover {
+    color: black;
+    background-color: rgb(55, 255, 195);
+}
+
+.check{
+    height: 30px;
+    width: 30px;
+    border: 2px solid rgb(55, 255, 195);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  transform: translateX(-400px); /* Hidden from view */
+  transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+  color: rgb(55, 255, 195);
+  background-color: black;
+  padding: 15px 25px;
+  border: 2px solid rgb(55, 255, 195);
+  font-weight: bold;
+  z-index: 9999;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  opacity: 0;
+}
+
+.popup.show {
+  transform: translateX(0); /* Smooth slide in */
+  opacity: 1;
+}
+
+.popup.hide {
+  transform: translateY(100px); /* Slide down (Y-axis) */
+  opacity: 0;
 }

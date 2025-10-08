@@ -7,103 +7,118 @@
     <title>Check Payment Status | Pulse Fit</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <link rel="stylesheet" href="pstyle.css">
+    <link rel="icon" type="image/png" href="faviconnew.png">
 </head>
 
 <body>
-    <div class="payment-container">
-        <h1>Check Your Payment Status</h1>
-        <p>Enter your registered number to view your monthly payment record.</p>
+    <div class="nav-section">
+        <div class="nav">
+            <div class="logoo">
+                <i class="fa-solid  fa-dumbbell"></i><a href="index.html" class="logo"
+                    style="text-decoration: none;">Pulse <span style="color:rgb(55, 255, 195);">Fit</span></a>
+            </div>
+            <ul class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#section">About Us</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="payment.html">Check Payment Status</a></li>
+            </ul>
+        </div>
+        <div class="payment-container">
+            <h1>Check Your Payment Status</h1>
+            <p>Enter your registered number to view your monthly payment record.</p>
 
-        <input type="text" id="regNumber" placeholder="Enter Registered Number">
-        <button onclick="checkStatus()">Check Status</button>
+            <input type="text" id="regNumber" placeholder="Enter Registered Number">
+            <button onclick="checkStatus()">Check Status</button>
 
-        <div class="status-box" id="statusBox"></div>
+            <div class="status-box" id="statusBox"></div>
 
-        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
-    </div>
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </div>
 
-    <script>
-        // Sample mock data
-        const paymentRecords = {
-            "0001": { name: "Ali Khan", status: "Paid", date: "January 2025", package: "Premium" },
-            "0002": { name: "Sara Ahmed", status: "Pending", date: "February 2025", package: "Basic" },
-            "0003": { name: "Usman Malik", status: "Unpaid", date: "March 2025", package: "Standard" },
-            "0004": { name: "Aliyan Shahid", status: "Paid", date: "April 2025", package: "Premium" },
-            "0005": { name: "Abdul Hadi", status: "Pending", date: "May 2025", package: "Basic" },
-            "0006": { name: "Ayesha Noor", status: "Paid", date: "June 2025", package: "Standard" },
-            "0007": { name: "Hamza Tariq", status: "Unpaid", date: "July 2025", package: "Premium" },
-            "0008": { name: "Muneeb Iqbal", status: "Paid", date: "August 2025", package: "Standard" },
-            "0009": { name: "Hassan Raza", status: "Pending", date: "September 2025", package: "Basic" },
-            "0010": { name: "Zain Ali", status: "Paid", date: "October 2025", package: "Premium" },
-            "0011": { name: "Faisal Mehmood", status: "Unpaid", date: "November 2025", package: "Standard" },
-            "0012": { name: "Anaya Fatima", status: "Paid", date: "December 2025", package: "Basic" },
-            "0013": { name: "Bilal Ahmed", status: "Pending", date: "January 2026", package: "Premium" },
-            "0014": { name: "Iqra Khan", status: "Paid", date: "February 2026", package: "Standard" },
-            "0015": { name: "Nimra Zafar", status: "Unpaid", date: "March 2026", package: "Basic" },
-            "0016": { name: "Hammad Ali", status: "Pending", date: "April 2026", package: "Premium" },
-            "0017": { name: "Adeel Shah", status: "Paid", date: "May 2026", package: "Standard" },
-            "0018": { name: "Sana Malik", status: "Unpaid", date: "June 2026", package: "Basic" },
-            "0019": { name: "Zoya Rehman", status: "Paid", date: "July 2026", package: "Premium" },
-            "0020": { name: "Rehan Khan", status: "Pending", date: "August 2026", package: "Standard" },
-            "0021": { name: "Faraz Ahmed", status: "Paid", date: "September 2026", package: "Basic" },
-            "0022": { name: "Maryam Rafi", status: "Unpaid", date: "October 2026", package: "Premium" },
-            "0023": { name: "Taha Siddiqui", status: "Pending", date: "November 2026", package: "Standard" },
-            "0024": { name: "Aiman Qureshi", status: "Paid", date: "December 2026", package: "Basic" },
-            "0025": { name: "Daniyal Noor", status: "Unpaid", date: "January 2027", package: "Premium" },
-            "0026": { name: "Fatima Abbas", status: "Paid", date: "February 2027", package: "Standard" },
-            "0027": { name: "Usama Tariq", status: "Pending", date: "March 2027", package: "Basic" },
-            "0028": { name: "Mahnoor Zain", status: "Paid", date: "April 2027", package: "Premium" },
-            "0029": { name: "Rizwan Javed", status: "Unpaid", date: "May 2027", package: "Standard" },
-            "0030": { name: "Hira Ali", status: "Paid", date: "June 2027", package: "Basic" },
-            "0031": { name: "Umer Farooq", status: "Pending", date: "July 2027", package: "Premium" },
-            "0032": { name: "Khadija Hassan", status: "Paid", date: "August 2027", package: "Standard" },
-            "0033": { name: "Imran Ashfaq", status: "Unpaid", date: "September 2027", package: "Basic" },
-            "0034": { name: "Areeba Yousuf", status: "Pending", date: "October 2027", package: "Premium" },
-            "0035": { name: "Hafsa Riaz", status: "Paid", date: "November 2027", package: "Standard" },
-            "0036": { name: "Shahzaib Khan", status: "Unpaid", date: "December 2027", package: "Basic" },
-            "0037": { name: "Aqsa Malik", status: "Paid", date: "January 2028", package: "Premium" },
-            "0038": { name: "Ehtisham Ali", status: "Pending", date: "February 2028", package: "Standard" },
-            "0039": { name: "Rameen Junaid", status: "Paid", date: "March 2028", package: "Basic" },
-            "0040": { name: "Tariq Mehmood", status: "Unpaid", date: "April 2028", package: "Premium" },
-            "0041": { name: "Naila Aslam", status: "Paid", date: "May 2028", package: "Standard" },
-            "0042": { name: "Waleed Anwar", status: "Pending", date: "June 2028", package: "Basic" },
-            "0043": { name: "Laiba Khan", status: "Paid", date: "July 2028", package: "Premium" },
-            "0044": { name: "Mubashir Ahmed", status: "Unpaid", date: "August 2028", package: "Standard" },
-            "0045": { name: "Aiman Irfan", status: "Pending", date: "September 2028", package: "Basic" },
-            "0046": { name: "Hussain Raza", status: "Paid", date: "October 2028", package: "Premium" },
-            "0047": { name: "Zainab Tariq", status: "Unpaid", date: "November 2028", package: "Standard" },
-            "0048": { name: "Talha Sheikh", status: "Paid", date: "December 2028", package: "Basic" },
-            "0049": { name: "Inaya Fatima", status: "Pending", date: "January 2029", package: "Premium" },
-            "0050": { name: "Ahsan Javed", status: "Paid", date: "February 2029", package: "Standard" }
-        };
+        <script>
+            // Sample mock data
+            const paymentRecords = {
+                "0001": { name: "Ali Khan", status: "Paid", date: "Feb 2024", package: "Premium" },
+                "0002": { name: "Sara Ahmed", status: "Pending", date: "Jul 2024", package: "Basic" },
+                "0003": { name: "Usman Malik", status: "Unpaid", date: "Mar 2024", package: "Standard" },
+                "0004": { name: "Aliyan Shahid", status: "Paid", date: "Sep 2024", package: "Premium" },
+                "0005": { name: "Abdul Hadi", status: "Pending", date: "May 2024", package: "Basic" },
+                "0006": { name: "Ayesha Noor", status: "Paid", date: "Jan 2024", package: "Standard" },
+                "0007": { name: "Hamza Tariq", status: "Unpaid", date: "Aug 2024", package: "Premium" },
+                "0008": { name: "Muneeb Iqbal", status: "Paid", date: "Apr 2024", package: "Standard" },
+                "0009": { name: "Hassan Raza", status: "Pending", date: "Jun 2024", package: "Basic" },
+                "0010": { name: "Zain Ali", status: "Paid", date: "Oct 2024", package: "Premium" },
+                "0011": { name: "Faisal Mehmood", status: "Unpaid", date: "Jan 2024", package: "Standard" },
+                "0012": { name: "Anaya Fatima", status: "Paid", date: "Nov 2024", package: "Basic" },
+                "0013": { name: "Bilal Ahmed", status: "Pending", date: "Apr 2024", package: "Premium" },
+                "0014": { name: "Iqra Khan", status: "Paid", date: "Aug 2024", package: "Standard" },
+                "0015": { name: "Nimra Zafar", status: "Unpaid", date: "Feb 2024", package: "Basic" },
+                "0016": { name: "Hammad Ali", status: "Pending", date: "May 2024", package: "Premium" },
+                "0017": { name: "Adeel Shah", status: "Paid", date: "Oct 2024", package: "Standard" },
+                "0018": { name: "Sana Malik", status: "Unpaid", date: "Mar 2024", package: "Basic" },
+                "0019": { name: "Zoya Rehman", status: "Paid", date: "Sep 2024", package: "Premium" },
+                "0020": { name: "Rehan Khan", status: "Pending", date: "Jul 2024", package: "Standard" },
+                "0021": { name: "Faraz Ahmed", status: "Paid", date: "May 2024", package: "Basic" },
+                "0022": { name: "Maryam Rafi", status: "Unpaid", date: "Dec 2024", package: "Premium" },
+                "0023": { name: "Taha Siddiqui", status: "Pending", date: "Feb 2024", package: "Standard" },
+                "0024": { name: "Aiman Qureshi", status: "Paid", date: "Jun 2024", package: "Basic" },
+                "0025": { name: "Daniyal Noor", status: "Unpaid", date: "Mar 2024", package: "Premium" },
+                "0026": { name: "Fatima Abbas", status: "Paid", date: "Sep 2024", package: "Standard" },
+                "0027": { name: "Usama Tariq", status: "Pending", date: "Apr 2024", package: "Basic" },
+                "0028": { name: "Mahnoor Zain", status: "Paid", date: "Nov 2024", package: "Premium" },
+                "0029": { name: "Rizwan Javed", status: "Unpaid", date: "Jan 2024", package: "Standard" },
+                "0030": { name: "Hira Ali", status: "Paid", date: "Jun 2024", package: "Basic" },
+                "0031": { name: "Umer Farooq", status: "Pending", date: "Sep 2024", package: "Premium" },
+                "0032": { name: "Khadija Hassan", status: "Paid", date: "May 2024", package: "Standard" },
+                "0033": { name: "Imran Ashfaq", status: "Unpaid", date: "Aug 2024", package: "Basic" },
+                "0034": { name: "Areeba Yousuf", status: "Pending", date: "Dec 2024", package: "Premium" },
+                "0035": { name: "Hafsa Riaz", status: "Paid", date: "Jul 2024", package: "Standard" },
+                "0036": { name: "Shahzaib Khan", status: "Unpaid", date: "Oct 2024", package: "Basic" },
+                "0037": { name: "Aqsa Malik", status: "Paid", date: "Apr 2024", package: "Premium" },
+                "0038": { name: "Ehtisham Ali", status: "Pending", date: "Feb 2024", package: "Standard" },
+                "0039": { name: "Rameen Junaid", status: "Paid", date: "Sep 2024", package: "Basic" },
+                "0040": { name: "Tariq Mehmood", status: "Unpaid", date: "Jun 2024", package: "Premium" },
+                "0041": { name: "Naila Aslam", status: "Paid", date: "Mar 1965", package: "Standard" },
+                "0042": { name: "Waleed Anwar", status: "Pending", date: "Nov 2024", package: "Basic" },
+                "0043": { name: "Laiba Khan", status: "Paid", date: "Jul 2024", package: "Premium" },
+                "0044": { name: "Mubashir Ahmed", status: "Unpaid", date: "May 2024", package: "Standard" },
+                "0045": { name: "Aiman Irfan", status: "Pending", date: "Aug 2024", package: "Basic" },
+                "0046": { name: "Hussain Raza", status: "Paid", date: "Dec 2024", package: "Premium" },
+                "0047": { name: "Zainab Tariq", status: "Unpaid", date: "Feb 2024", package: "Standard" },
+                "0048": { name: "Talha Sheikh", status: "Paid", date: "Sep 2024", package: "Basic" },
+                "0049": { name: "Inaya Fatima", status: "Pending", date: "Apr 2024", package: "Premium" },
+                "0050": { name: "Ahsan Javed", status: "Paid", date: "Oct 2024", package: "Standard" }
+            };
 
-        function checkStatus() {
-            const regNumber = document.getElementById("regNumber").value.trim();
-            const statusBox = document.getElementById("statusBox");
+            function checkStatus() {
+                const regNumber = document.getElementById("regNumber").value.trim();
+                const statusBox = document.getElementById("statusBox");
 
-            if (regNumber === "") {
-                statusBox.style.display = "block";
-                statusBox.innerHTML = "<p class='unpaid'>⚠️ Please enter your registered number.</p>";
-                return;
-            }
+                if (regNumber === "") {
+                    statusBox.style.display = "block";
+                    statusBox.innerHTML = "<p class='unpaid'>⚠️ Please enter your registered number.</p>";
+                    return;
+                }
 
-            const record = paymentRecords[regNumber];
+                const record = paymentRecords[regNumber];
 
-            if (record) {
-                let statusClass = record.status.toLowerCase();
-                statusBox.style.display = "block";
-                statusBox.innerHTML = `
+                if (record) {
+                    let statusClass = record.status.toLowerCase();
+                    statusBox.style.display = "block";
+                    statusBox.innerHTML = `
           <h3>${record.name}</h3>
           <p>Month: ${record.date}</p>
           <p>Status: <span class="${statusClass}">${record.status}</span></p>
           <p>Status: <span class="${statusClass}">${record.package}</span></p>
         `;
-            } else {
-                statusBox.style.display = "block";
-                statusBox.innerHTML = "<p class='unpaid'>❌ No record found for this number.</p>";
+                } else {
+                    statusBox.style.display = "block";
+                    statusBox.innerHTML = "<p class='unpaid'>❌ No record found for this number.</p>";
+                }
             }
-        }
-    </script>
+        </script>
 </body>
 
 </html>

@@ -3,8 +3,6 @@
 * {
     box-sizing: border-box;
 }
-
-
 body {
     background-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent),
         url("https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg");

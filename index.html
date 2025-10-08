@@ -20,13 +20,13 @@
             </div>
             <ul class="navbar">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
                 <li><a href="#section">About Us</a></li>
+                <li><a href="testimonials.html" target="_blank">Testimonials</a></li>
                 <li><a href="#pricing">Pricing</a></li>
-                <li><a href="payment.html">Check Payment Status</a></li>
+                <li><a href="payment.html" target="_blank">Check Payment Status</a></li>
             </ul>
             <div class="top-btn">
-                <a href="login.html">Join Us</a>
+                <a href="login.html" target="_blank">Join Us</a>
             </div>
         </div>
     </div>
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="btn">
-            <a href="login.html">Get Started</a>
+            <a href="login.html" target="_blank">Get Started</a>
             <a href="#contact">Learn More <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </div>
@@ -146,18 +146,52 @@
 
 
     <section id="contact" class="contact">
-        <div class="container">
+        <div class="ccontainer">
             <center>
                 <h2 style="color:rgb(55, 255, 195) ;
     font-family: Smooch Sans, sans-serif; font-size: 4rem;">Contact us</h2>
             </center>
             <br><br>
-            <form>
-                <input type="text" placeholder="Your Name" required />
-                <input type="email" placeholder="Email Address" required />
-                <textarea style="height: 300px;" placeholder="Your Message" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
+            <div class="con">
+                <form action="" class="conta2">
+                    <h1>Want to Get in Touch?</h1>
+                    <br>
+                    <p>We're here to help and answer any questions you might have. We look forward to hearing from you!
+                    </p>
+                    <br>
+                    <div class="contact-info">
+                        <div class="contact-box">
+                            <i class="fa-solid fa-envelope"></i>
+                            <p>pulsefit@gmail.com</p>
+                        </div>
+
+                        <div class="contact-box">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <a style="color: white;" target="_blank" href="https://www.facebook.com/">
+                                <p>facebook/@pulsefit</p>
+                            </a>
+                        </div>
+
+                        <div class="contact-box">
+                            <i class="fa-brands fa-instagram"></i>
+                            <a style="color: white;" target="_blank" href="https://www.instagram.com/">
+                                <p>instagram/@pulsefit</p>
+                            </a>
+                        </div>
+
+                        <div class="contact-box">
+                            <i class="fa-solid fa-phone"></i>
+                            <p>+1 432 983746</p>
+                        </div>
+                    </div>
+                </form>
+                <form class="conta">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Email Address" />
+                    <textarea style="height: 200px; color: black;" placeholder="Your Message"></textarea>
+                    <button onclick="btn()" type="submit">Send Message</button>
+                </form>
+            </div>
         </div>
     </section>
 
@@ -183,28 +217,61 @@
                         </div>
                     </div>
                     <div class="icons">
-                    <h3>Social Links</h3>
-                    <a target="_blank" href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i>FaceBook</a>
-                    <a target="_blank" href="https://www.x.com"><i class="fa-brands fa-twitter"></i>Twitter</a>
-                    <a target="_blank" href="https://www.youtube.com"><i class="fa-brands fa-youtube"></i>YouTube</a>
-                    <a target="_blank" href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i>Instagram</a>
-                </div>
+                        <h3>Social Links</h3>
+                        <a target="_blank" href="https://www.facebook.com"><i
+                                class="fa-brands fa-facebook-f"></i>FaceBook</a>
+                        <a target="_blank" href="https://www.x.com"><i class="fa-brands fa-twitter"></i>Twitter</a>
+                        <a target="_blank" href="https://www.youtube.com"><i
+                                class="fa-brands fa-youtube"></i>YouTube</a>
+                        <a target="_blank" href="https://www.instagram.com"><i
+                                class="fa-brands fa-instagram"></i>Instagram</a>
+                    </div>
                 </div>
             </div>
             <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.2174956385716!2d67.07900467413828!3d24.788004948155294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33d68d28199cd%3A0xf50be27fe7e731b6!2sPulse%20Fitness!5e0!3m2!1sen!2s!4v1759866443014!5m2!1sen!2s"
                 width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
-                
+
         </div>
         <div class="fcontainer">
             <p>&copy; 2025 PulseFit Gym. All rights reserved.</p>
         </div>
     </footer>
     <button class="toop"><i class="fa-solid fa-arrows-up-to-line"></i></button>
-
+    <div class="popup" id="popup">
+        <div class="check"><i class="fa-solid fa-check"></i></div> Your Message has been submitted. We'll get back to
+        you soon.
+    </div>
 </body>
 <script>
+    const popup = document.getElementById("popup");
+
+    function btn() {
+        popup.classList.add("show"); // Show the popup
+
+        // 5 seconds baad slide down
+        setTimeout(() => {
+            popup.classList.remove("show");
+            popup.classList.add("hide");
+
+            // animation khatam hone ke baad element reset
+            setTimeout(() => {
+                popup.classList.remove("hide");
+                popup.style.transform = "translateX(-400px)";
+                popup.style.opacity = "0";
+            }, 600);
+        }, 3000);
+    }
+
+
+
+
+
+
+
+
+
     window.addEventListener("scroll", function () {
         const nav = document.querySelector(".nav");
         if (window.scrollY > 500) {
@@ -214,7 +281,7 @@
             toTopBtn.style.transform = "translateX(150px)";
 
         }
-        
+
         if (window.scrollY > 100) {
             nav.style.background = "black";
 
@@ -236,4 +303,5 @@
 
 
 </script>
+
 </html>
